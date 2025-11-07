@@ -14,12 +14,15 @@
             <Button Content="Delete" Command="{Binding DeleteSparePartCommand}"/>
         </StackPanel>
 
-        <DataGrid 
-            ItemsSource="{Binding SpareParts}"
-            SelectedItem="{Binding SelectedSparePart}" 
-            AutoGenerateColumns="True" 
-            IsReadOnly="True"
-            DoubleTapped="DataGridDoubleTappedHandler"/>
+        <ScrollViewer>
+            <DataGrid 
+                ItemsSource="{Binding SpareParts}"
+                SelectedItem="{Binding SelectedSparePart}" 
+                AutoGenerateColumns="True" 
+                IsReadOnly="True"
+                DoubleTapped="DataGridDoubleTappedHandler"/>
+        </ScrollViewer>
+        
     </StackPanel>
 </Window>
 

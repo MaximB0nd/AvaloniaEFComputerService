@@ -9,7 +9,9 @@
         <entry key="Views/MessageBox.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
         <entry key="Views/QuestionMessageBox.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
         <entry key="Views/SparePartCreateWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
+        <entry key="Views/SpareParts/SparePartCreateWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
         <entry key="Views/SpareParts/SparePartEditWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
+        <entry key="Views/SpareParts/SparePartsWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
         <entry key="Views/SparePartsWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
       </map>
     </option>
