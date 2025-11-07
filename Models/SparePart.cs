@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace AvaloniaDataBaseFirstComputerSystem;
+namespace AvaloniaDataBaseFirstComputerSystem.Models;
 
 public partial class SparePart
 {

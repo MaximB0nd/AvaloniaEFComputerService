@@ -1,7 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using AvaloniaDataBaseFirstComputerSystem.Models;
 
-namespace AvaloniaDataBaseFirstComputerSystem;
+namespace AvaloniaDataBaseFirstComputerSystem.Models;
 
 public partial class RepairModel
 {

@@ -1,16 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
+using AvaloniaDataBaseFirstComputerSystem.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace AvaloniaDataBaseFirstComputerSystem;
 
 public partial class ComputerServiceContext : DbContext
 {
-    public ComputerServiceContext()
+    public static ComputerServiceContext Shared = new ComputerServiceContext();
+    private ComputerServiceContext()
     {
     }
 
-    public ComputerServiceContext(DbContextOptions<ComputerServiceContext> options)
+    private  ComputerServiceContext(DbContextOptions<ComputerServiceContext> options)
         : base(options)
     {
     }
