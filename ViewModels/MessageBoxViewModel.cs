@@ -5,13 +5,13 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace AvaloniaDataBaseFirstComputerSystem.ViewModels;
 
-public partial class MessageBoxViewModel: ViewModelBase
+public partial class MessageBoxViewModel: ObservableObject
 {
     private readonly Window _window;
     
     [ObservableProperty] private string _message;
 
-    public MessageBoxViewModel(string message, Window owner) : base(owner)
+    public MessageBoxViewModel(string message, Window owner)
     {
         _window = owner;
         _message = message;

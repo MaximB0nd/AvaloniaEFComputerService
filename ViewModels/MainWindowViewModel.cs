@@ -28,6 +28,6 @@ public partial class MainWindowViewModel : ViewModelBase
     private void OnSelectedSparePartsPage()
     {
         _sparePartsWindow = new SparePartsWindow();
-        _sparePartsWindow.ShowDialog(_window);
+        _sparePartsWindow.Show();
     }
 }

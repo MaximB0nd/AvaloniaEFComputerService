@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:AvaloniaDataBaseFirstComputerSystem.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaDataBaseFirstComputerSystem.Views.QuestionMessageBox"
+        Title="MessageBox"
+        MinWidth="300"
+        MaxWidth="300"
+        SizeToContent="Height"
+        MinHeight="100"
+        MaxHeight="500"
+        x:DataType="vm:QuestionMessageBoxViewModel">
+    
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="{Binding Message}" 
+                   HorizontalAlignment="Center" 
+                   TextAlignment="Center"
+                   TextWrapping="Wrap"
+                   MaxWidth="260"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Command="{Binding CancelCommand}" 
+                    HorizontalAlignment="Center" 
+                    Margin="10,5">
+                <TextBlock Text="Cancel"/>
+            </Button>
+            <Button Command="{Binding ApproveCommand}" 
+                    HorizontalAlignment="Center" 
+                    Margin="10,5">
+                <TextBlock Text="Approve"/>
+            </Button>
+        </StackPanel>
+    </StackPanel>
+    
+</Window>

@@ -8,7 +8,7 @@ using AvaloniaDataBaseFirstComputerSystem.Views;
 
 namespace AvaloniaDataBaseFirstComputerSystem.ViewModels;
 
-public partial class SparePartsViewModel : ObservableObject
+public partial class SparePartsViewModel : ViewModelBase
 {
     private readonly ComputerServiceContext _context;
     private readonly Window _window;
@@ -16,7 +16,7 @@ public partial class SparePartsViewModel : ObservableObject
     [ObservableProperty] private ObservableCollection<SparePart> _spareParts = new();
     [ObservableProperty] private SparePart? _selectedSparePart;
 
-    public SparePartsViewModel(Window window)
+    public SparePartsViewModel(Window window) : base(window)
     {
         _context = ComputerServiceContext.Shared;
         _window = window;
@@ -37,7 +37,7 @@ public partial class SparePartsViewModel : ObservableObject
     private void CreateNewSparePart()
     {
         var createWindow = new SparePartCreateWindow();
-        createWindow.Closed += (s, e) => LoadSpareParts();
+        createWindow.Closed += (sender, args) => LoadSpareParts();
         createWindow.ShowDialog(_window);
     }
 
@@ -52,23 +52,19 @@ public partial class SparePartsViewModel : ObservableObject
     [RelayCommand]
     private void DeleteSparePart()
     {
-        /*
         if (SelectedSparePart == null) return;
 
-        var dialog = new MessageBox.Avalonia.MessageBoxManager(
-            "Подтверждение удаления",
-            $"Вы уверены, что хотите удалить запчасть '{SelectedSparePart.Name}'?",
-            MessageBox.Avalonia.Enums.ButtonEnum.YesNo,
-            MessageBox.Avalonia.Enums.Icon.Warning);
+        ShowQuestionMessageBox("Do you want to delete selected SparePart?", OnChoseGot);
+    }
 
-        var result = await dialog.Show();
-        
-        if (result == MessageBox.Avalonia.Enums.ButtonResult.Yes)
+    private void OnChoseGot(bool result)
+    {
+        if (result)
         {
+            if (SelectedSparePart == null) return;
             _context.SpareParts.Remove(SelectedSparePart);
             _context.SaveChanges();
             LoadSpareParts();
         }
-        */
     }
 }

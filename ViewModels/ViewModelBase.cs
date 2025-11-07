@@ -12,10 +12,16 @@ public class ViewModelBase : ObservableObject
     {
         _window = window;
     }
-
+    
     public void ShowMessageBox(string message)
     {
         var window = new MessageBox(message);
+        window.ShowDialog(_window);
+    }
+
+    public void ShowQuestionMessageBox(string message, QuestionMessageBoxViewModel.Complition complition)
+    {
+        var window = new QuestionMessageBox(message, complition);
         window.ShowDialog(_window);
     }
 }
