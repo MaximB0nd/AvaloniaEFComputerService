@@ -7,12 +7,11 @@ namespace AvaloniaDataBaseFirstComputerSystem;
 
 public partial class ComputerServiceContext : DbContext
 {
-    public static ComputerServiceContext Shared = new ComputerServiceContext();
-    private ComputerServiceContext()
+    public ComputerServiceContext()
     {
     }
 
-    private  ComputerServiceContext(DbContextOptions<ComputerServiceContext> options)
+    public  ComputerServiceContext(DbContextOptions<ComputerServiceContext> options)
         : base(options)
     {
     }

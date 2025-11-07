@@ -8,14 +8,18 @@
     Title="SparePartsWindow"
     x:DataType="vm:SparePartsViewModel">
 
-    <DockPanel Margin="10">
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+    <StackPanel Margin="10">
+        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
             <Button Content="Add" Command="{Binding CreateNewSparePartCommand}"/>
-            <Button Content="Change" Command="{Binding EditSparePartCommand}"/>
             <Button Content="Delete" Command="{Binding DeleteSparePartCommand}"/>
         </StackPanel>
 
-        <DataGrid ItemsSource="{Binding SpareParts}" SelectedItem="{Binding SelectedSparePart}" AutoGenerateColumns="True" IsReadOnly="True"/>
-    </DockPanel>
+        <DataGrid 
+            ItemsSource="{Binding SpareParts}"
+            SelectedItem="{Binding SelectedSparePart}" 
+            AutoGenerateColumns="True" 
+            IsReadOnly="True"
+            DoubleTapped="DataGridDoubleTappedHandler"/>
+    </StackPanel>
 </Window>
 

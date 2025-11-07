@@ -10,7 +10,6 @@ namespace AvaloniaDataBaseFirstComputerSystem.ViewModels;
 
 public partial class SparePartsViewModel : ViewModelBase
 {
-    private readonly ComputerServiceContext _context;
     private readonly Window _window;
 
     [ObservableProperty] private ObservableCollection<SparePart> _spareParts = new();
@@ -18,15 +17,15 @@ public partial class SparePartsViewModel : ViewModelBase
 
     public SparePartsViewModel(Window window) : base(window)
     {
-        _context = ComputerServiceContext.Shared;
         _window = window;
         LoadSpareParts();
     }
 
     private void LoadSpareParts()
     {
+        using var context = new ComputerServiceContext();
         SpareParts.Clear();
-        var parts = _context.SpareParts.ToList();
+        var parts = context.SpareParts.ToList();
         foreach (var part in parts)
         {
             SpareParts.Add(part);
@@ -56,14 +55,24 @@ public partial class SparePartsViewModel : ViewModelBase
 
         ShowQuestionMessageBox("Do you want to delete selected SparePart?", OnChoseGot);
     }
+    
+    public void EditSelectedSparePart()
+    {
+        if (SelectedSparePart == null) return;
+        
+        var createWindow = new SparePartEditWindow(SelectedSparePart);
+        createWindow.Closed += (sender, args) => LoadSpareParts();
+        createWindow.ShowDialog(_window);
+    }
 
     private void OnChoseGot(bool result)
     {
+        using var context = new ComputerServiceContext();
         if (result)
         {
             if (SelectedSparePart == null) return;
-            _context.SpareParts.Remove(SelectedSparePart);
-            _context.SaveChanges();
+            context.SpareParts.Remove(SelectedSparePart);
+            context.SaveChanges();
             LoadSpareParts();
         }
     }
