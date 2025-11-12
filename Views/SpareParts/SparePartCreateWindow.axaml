@@ -7,7 +7,9 @@
         x:Class="AvaloniaDataBaseFirstComputerSystem.Views.SparePartCreateWindow"
         x:DataType="vm:SparePartCreateViewModel"
         Title="SparePartCreateWindow"
-        Height="400"
+        SizeToContent="Height"
+        MinHeight="100"
+        MaxHeight="500"
         Width="400">
 
     <StackPanel Margin="20" Spacing="10">

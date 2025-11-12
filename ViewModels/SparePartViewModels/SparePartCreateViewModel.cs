@@ -8,15 +8,13 @@ namespace AvaloniaDataBaseFirstComputerSystem.ViewModels;
 
 public partial class SparePartCreateViewModel : ViewModelBase
 {
-    private readonly Window _window;
-
     [ObservableProperty] private string _id = string.Empty;
     [ObservableProperty] private string _name = string.Empty;
     [ObservableProperty] private string _price = string.Empty;
     [ObservableProperty] private string _functions = string.Empty;
     public SparePartCreateViewModel(Window window) : base(window)
     {
-        _window = window;
+        
     }
 
     [RelayCommand]

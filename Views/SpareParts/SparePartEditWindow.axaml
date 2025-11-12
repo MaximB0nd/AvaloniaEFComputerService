@@ -7,8 +7,10 @@
         x:Class="AvaloniaDataBaseFirstComputerSystem.Views.SparePartEditWindow"
         x:DataType="vm:SparePartEditViewModel"
         Title="Редактирование запчасти"
+        SizeToContent="Height"
         Width="400"
-        Height="400">
+        MinHeight="100"
+        MaxHeight="500">
     
     <StackPanel Margin="20" Spacing="10">
         <TextBlock Text="Id: "/>

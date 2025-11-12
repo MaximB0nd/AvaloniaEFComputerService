@@ -1,33 +1,36 @@
 ﻿using Avalonia.Controls;
 using AvaloniaDataBaseFirstComputerSystem.Views;
+using AvaloniaDataBaseFirstComputerSystem.Views.FaultType;
+using AvaloniaDataBaseFirstComputerSystem.Views.RepairModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace AvaloniaDataBaseFirstComputerSystem.ViewModels;
 
 public partial class MainWindowViewModel : ViewModelBase
 {
-    private Window _window;
-    private SparePartsWindow? _sparePartsWindow = null;
     public MainWindowViewModel(Window window) : base(window)
     {
-        this._window = window;
+        _window = window;
     }
     
     [RelayCommand]
-    private void OnSelectedFaultTypesPage() {
-        
+    private void OnSelectedFaultTypesPage()
+    {
+        var faultTypeWindow = new FaultTypesWindow();
+        faultTypeWindow.Show();
     }
     
     [RelayCommand]
     private void OnSelectedRepairModelsPage()
     {
-        
+        var repairModelWindow = new RepairModelWindow();
+        repairModelWindow.Show();
     }
     
     [RelayCommand]
     private void OnSelectedSparePartsPage()
     {
-        _sparePartsWindow = new SparePartsWindow();
-        _sparePartsWindow.Show();
+        var sparePartsWindow = new SparePartsWindow();
+        sparePartsWindow.Show();
     }
 }

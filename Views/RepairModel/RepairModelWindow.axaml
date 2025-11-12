@@ -1,0 +1,29 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaDataBaseFirstComputerSystem.Views.RepairModel.RepairModelWindow"
+        Title="RepairModelWindow"
+        xmlns:vm="clr-namespace:AvaloniaDataBaseFirstComputerSystem.ViewModels.RepairModelViewModels"
+        x:DataType="vm:RepairModelViewModel">
+    
+    <StackPanel Margin="10">
+        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+            <Button Content="Add" Command="{Binding CreateNewRepairModelCommand}"/>
+            <Button Content="Delete" Command="{Binding DeleteRepairModelCommand}"/>
+        </StackPanel>
+
+        <ScrollViewer>
+            <DataGrid 
+                ItemsSource="{Binding RepairModels}"
+                SelectedItem="{Binding SelectedRepairModel}" 
+                AutoGenerateColumns="True" 
+                IsReadOnly="True"
+                DoubleTapped="DataGridDoubleTappedHandler"
+                Height="400"/>
+        </ScrollViewer>
+        
+    </StackPanel>    
+    
+</Window>

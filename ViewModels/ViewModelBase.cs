@@ -6,7 +6,7 @@ namespace AvaloniaDataBaseFirstComputerSystem.ViewModels;
 
 public class ViewModelBase : ObservableObject
 {
-    private Window _window;
+    internal Window _window;
 
     public ViewModelBase (Window window)
     {

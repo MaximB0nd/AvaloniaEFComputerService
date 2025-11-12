@@ -5,9 +5,13 @@
       <map>
         <entry key="App.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
         <entry key="Views/CreateFaultTypeWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
+        <entry key="Views/FaultType/FaultTypesWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
         <entry key="Views/MainWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
         <entry key="Views/MessageBox.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
         <entry key="Views/QuestionMessageBox.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
+        <entry key="Views/RepairModel/RepairModelCreateWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
+        <entry key="Views/RepairModel/RepairModelEditWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
+        <entry key="Views/RepairModel/RepairModelWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
         <entry key="Views/SparePartCreateWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
         <entry key="Views/SpareParts/SparePartCreateWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
         <entry key="Views/SpareParts/SparePartEditWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />

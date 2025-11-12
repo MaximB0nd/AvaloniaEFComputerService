@@ -8,7 +8,6 @@ namespace AvaloniaDataBaseFirstComputerSystem.ViewModels;
 
 public partial class SparePartEditViewModel : ViewModelBase
 {
-    private readonly Window _window;
     private readonly SparePart _sparePart;
 
     [ObservableProperty] private string _id;

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using AvaloniaDataBaseFirstComputerSystem.Models;
 
 namespace AvaloniaDataBaseFirstComputerSystem.Models;
 

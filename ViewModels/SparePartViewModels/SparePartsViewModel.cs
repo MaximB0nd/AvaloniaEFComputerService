@@ -10,8 +10,6 @@ namespace AvaloniaDataBaseFirstComputerSystem.ViewModels;
 
 public partial class SparePartsViewModel : ViewModelBase
 {
-    private readonly Window _window;
-
     [ObservableProperty] private ObservableCollection<SparePart> _spareParts = new();
     [ObservableProperty] private SparePart? _selectedSparePart;
 

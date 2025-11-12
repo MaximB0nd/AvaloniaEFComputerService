@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaDataBaseFirstComputerSystem.Views.RepairModel.RepairModelCreateWindow"
+        Title="RepairModelCreateWindow"
+        xmlns:vm="clr-namespace:AvaloniaDataBaseFirstComputerSystem.ViewModels.RepairModelViewModels"
+        x:DataType="vm:RepairModelCreateViewModel"
+        SizeToContent="Height"
+        Width="400"
+        MinHeight="100"
+        MaxHeight="600">
+    
+    
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Id: "/>
+        <TextBox Text="{Binding Id}"/>
+        
+        <TextBlock Text="Name:"/>
+        <TextBox Text="{Binding Name}"/>
+    
+        <TextBlock Text="Type"/>
+        <TextBox Text="{Binding Type}"/>
+    
+        <TextBlock Text="Producer:"/>
+        <TextBox Text="{Binding Producer}"/>
+        
+        <TextBlock Text="Properties:"/>
+        <TextBox Text="{Binding Properties}"/>
+
+        <TextBlock Text="Features:"/>
+        <TextBox Text="{Binding Features}"/>
+        
+        <TextBlock Text="DoDate:"/>
+        <DatePicker SelectedDate="{Binding DoDate}"/>
+        
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+            <Button Content="Cancel" Command="{Binding CancelCommand}"/>
+            <Button Content="Create" Command="{Binding CreateCommand}"/>
+        </StackPanel>
+    </StackPanel>
+    
+</Window>
