@@ -40,12 +40,6 @@ public partial class RepairModelCreateViewModel: ViewModelBase
             
         }
 
-        if (DoDate > DateTimeOffset.Now)
-        {
-            ShowMessageBox("Date can not be in the future");
-            return;
-        }
-
         var newRepairModel = new RepairModel
         {
             Id = Id,

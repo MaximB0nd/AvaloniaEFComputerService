@@ -20,6 +20,7 @@
                 SelectedItem="{Binding SelectedSparePart}" 
                 AutoGenerateColumns="True" 
                 IsReadOnly="True"
+                MinHeight="400"
                 DoubleTapped="DataGridDoubleTappedHandler"/>
         </ScrollViewer>
         

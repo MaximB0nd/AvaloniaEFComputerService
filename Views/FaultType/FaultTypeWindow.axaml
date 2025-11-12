@@ -20,7 +20,8 @@
                 SelectedItem="{Binding SelectedFaultType}" 
                 AutoGenerateColumns="True" 
                 IsReadOnly="True"
-                DoubleTapped="DataGridDoubleTappedHandler"/>
+                DoubleTapped="DataGridDoubleTappedHandler"
+                MinHeight="400"/>
         </ScrollViewer>
         
     </StackPanel>

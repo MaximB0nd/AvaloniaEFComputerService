@@ -25,8 +25,8 @@ public partial class FaultTypeCreateViewModel: ViewModelBase
         using var context = new ComputerServiceContext();
         if (
             string.IsNullOrWhiteSpace(Id) ||
-            string.IsNullOrWhiteSpace(ModelId) || 
             string.IsNullOrWhiteSpace(Description) ||
+            string.IsNullOrWhiteSpace(ModelId) ||
             string.IsNullOrWhiteSpace(Symptoms) || 
             string.IsNullOrWhiteSpace(RepairMethods)
         )

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using AvaloniaDataBaseFirstComputerSystem.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,7 +12,7 @@ public partial class ComputerServiceContext : DbContext
     {
     }
 
-    public  ComputerServiceContext(DbContextOptions<ComputerServiceContext> options)
+    public ComputerServiceContext(DbContextOptions<ComputerServiceContext> options)
         : base(options)
     {
     }
@@ -30,9 +31,11 @@ public partial class ComputerServiceContext : DbContext
     {
         modelBuilder.Entity<FaultType>(entity =>
         {
+            entity.HasKey(e => new { e.Id, e.ModelId });
+
             entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.Description).HasColumnName("description");
             entity.Property(e => e.ModelId).HasColumnName("modelId");
+            entity.Property(e => e.Description).HasColumnName("description");
             entity.Property(e => e.RepairMethods).HasColumnName("repairMethods");
             entity.Property(e => e.Symptoms).HasColumnName("symptoms");
 
@@ -64,4 +67,45 @@ public partial class ComputerServiceContext : DbContext
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+
+    List<RepairModel> GetDisplayRepairModels()
+    {
+        return RepairModels
+            .Where(model => model.Name.Contains("Display"))
+            .ToList();
+    }
+
+    List<RepairModel> GetRepairModelsBetweenDates(DateTime startDate, DateTime endDate)
+    {
+        return RepairModels
+            .Where(model => model.DoDate >= startDate && model.DoDate <= endDate)
+            .ToList();
+    }
+
+    List<RepairModel> GetRepairModelsWithFaultTypes()
+    {
+        return RepairModels
+            .GroupJoin(FaultTypes, 
+                model => model.Id, 
+                type => type.ModelId,
+                (model, type) =>
+                    new RepairModel
+                    {
+                        Id = model.Id,
+                        Name = model.Name,
+                        Type = model.Type,
+                        Producer = model.Producer,
+                        Properties = model.Properties,
+                        Features = model.Features,
+                        DoDate = model.DoDate,
+                        FaultTypes = type.ToList()
+                    }
+                )
+            .ToList();
+    }
+
+    int GetCountOfRepairModels()
+    {
+        return RepairModels.Count();
+    }
 }

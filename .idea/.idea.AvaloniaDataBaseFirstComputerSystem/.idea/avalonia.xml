@@ -5,6 +5,7 @@
       <map>
         <entry key="App.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
         <entry key="Views/CreateFaultTypeWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
+        <entry key="Views/FaultType/FaultTypeEditWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
         <entry key="Views/FaultType/FaultTypesCreateWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
         <entry key="Views/FaultType/FaultTypesWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />
         <entry key="Views/MainWindow.axaml" value="AvaloniaDataBaseFirstComputerSystem.csproj" />

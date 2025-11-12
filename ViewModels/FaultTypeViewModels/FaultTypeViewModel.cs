@@ -60,11 +60,11 @@ public partial class FaultTypeViewModel: ViewModelBase
     public void EditSelectedFaultType()
     {
         if (SelectedFaultType == null) return;
-        /*
-        var createWindow = new ;
-        createWindow.Closed += (sender, args) => LoadSpareParts();
+        
+        var createWindow = new FaultTypeEditWindow(SelectedFaultType);
+        createWindow.Closed += (sender, args) => LoadFaultTypes();
         createWindow.ShowDialog(_window);
-        */
+        
     }
 
     private void OnChoseGot(bool result)

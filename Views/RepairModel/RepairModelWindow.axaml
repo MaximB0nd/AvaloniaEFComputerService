@@ -21,7 +21,7 @@
                 AutoGenerateColumns="True" 
                 IsReadOnly="True"
                 DoubleTapped="DataGridDoubleTappedHandler"
-                Height="400"/>
+                MinHeight="400"/>
         </ScrollViewer>
         
     </StackPanel>    
