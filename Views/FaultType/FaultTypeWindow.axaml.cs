@@ -6,9 +6,9 @@ using AvaloniaDataBaseFirstComputerSystem.ViewModels.FaultTypeViewModels;
 
 namespace AvaloniaDataBaseFirstComputerSystem.Views.FaultType;
 
-public partial class FaultTypesWindow : Window
+public partial class FaultTypeWindow : Window
 {
-    public FaultTypesWindow()
+    public FaultTypeWindow()
     {
         InitializeComponent();
         DataContext = new FaultTypeViewModel(this);

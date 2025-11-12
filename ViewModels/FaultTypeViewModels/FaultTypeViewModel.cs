@@ -3,6 +3,7 @@ using System.Linq;
 using Avalonia.Controls;
 using AvaloniaDataBaseFirstComputerSystem.Models;
 using AvaloniaDataBaseFirstComputerSystem.Views;
+using AvaloniaDataBaseFirstComputerSystem.Views.FaultType;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -16,7 +17,7 @@ public partial class FaultTypeViewModel: ViewModelBase
     
     public FaultTypeViewModel(Window window) : base(window)
     {
-        
+        LoadFaultTypes();
     }
     
     private void LoadFaultTypes()
@@ -33,11 +34,11 @@ public partial class FaultTypeViewModel: ViewModelBase
     [RelayCommand]
     private void CreateNewFaultType()
     {
-        /*
-        var createWindow = new ();
+        
+        var createWindow = new FaultTypeCreateWindow();
         createWindow.Closed += (sender, args) => LoadFaultTypes();
         createWindow.ShowDialog(_window);
-        */
+        
     }
 
     [RelayCommand]

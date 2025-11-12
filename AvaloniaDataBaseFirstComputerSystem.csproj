@@ -51,5 +51,9 @@
             <DependentUpon>QuestionMessageBox.axaml</DependentUpon>
             <SubType>Code</SubType>
         </Compile>
+        <Compile Update="Views\FaultType\FaultTypeCreateWindow.axaml.cs">
+          <DependentUpon>FaultTypesCreateWindow.axaml</DependentUpon>
+          <SubType>Code</SubType>
+        </Compile>
     </ItemGroup>
 </Project>

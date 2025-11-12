@@ -16,7 +16,7 @@ public partial class MainWindowViewModel : ViewModelBase
     [RelayCommand]
     private void OnSelectedFaultTypesPage()
     {
-        var faultTypeWindow = new FaultTypesWindow();
+        var faultTypeWindow = new FaultTypeWindow();
         faultTypeWindow.Show();
     }
     
